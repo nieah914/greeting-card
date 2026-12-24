@@ -7,7 +7,8 @@ const OCCASION_LABEL = {
   newyear: '근하신년 카드',
   hello: '새해 인사 카드',
   xmas: '크리스마스 카드',
-  birthday: '생일 카드'
+  birthday: '생일 카드',
+  seollal: '설날 카드'
 };
 
 const AUDIENCE_LABEL = {

@@ -1,9 +1,9 @@
 'use strict';
 
 // 행사·대상·카드 ID 상수 및 길이 제한
-const OCCASIONS = ['newyear', 'hello', 'xmas', 'birthday'];
+const OCCASIONS = ['newyear', 'hello', 'xmas', 'birthday', 'seollal'];
 const AUDIENCES = ['elder', 'child', 'friend', 'work', 'teacher'];
-const CARD_ID_RE = /^(newyear|hello|xmas|birthday)-[1-5]$/;
+const CARD_ID_RE = /^(newyear|hello|xmas|birthday|seollal)-([1-9]|10)$/;
 const MAX_MESSAGE_LEN = 200;
 const MAX_NAME_LEN = 20;
 const MAX_ENCODED_LEN = 2000;

@@ -592,3 +592,15 @@ def test_exception_log_has_class_name_only(monkeypatch, capsys):
     out = capsys.readouterr().out
     assert "RuntimeError" in out
     assert "secret-xyz-token" not in out
+
+
+def test_seollal_occasion_allowed(monkeypatch):
+    table = FakeTable()
+    client = FakeClient('["첫 문구입니다.","둘째 문구입니다.","셋째 문구입니다."]')
+    monkeypatch.setattr(handler, "_get_table", lambda: table)
+    monkeypatch.setattr(handler, "_get_client", lambda: client)
+
+    body = {"occasion": "seollal", "audience": "elder", "tone": "warm"}
+    res = handler.lambda_handler(make_event(body), None)
+
+    assert res["statusCode"] == 200

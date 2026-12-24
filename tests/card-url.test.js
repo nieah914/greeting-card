@@ -59,7 +59,7 @@ test('4. 대상 값 실패', () => {
 
 test('5. 그림 id 실패', () => {
   const invalidIds = [
-    'newyear-6',   // 형식 불일치
+    'newyear-11',  // 형식 불일치 (11 이상)
     'newyear-01',  // 0으로 시작하는 번호
     ' newyear-1',  // 앞 공백
     'newyear-1\n', // 끝 줄바꿈 (fullmatch 확인)
@@ -70,6 +70,22 @@ test('5. 그림 id 실패', () => {
     const result = validateCardPayload(makePayload({ i: id }), CARD_IDS);
     assert.deepStrictEqual(result, { ok: false, reason: 'bad_card' }, `실패 대상 id: ${JSON.stringify(id)}`);
   }
+});
+
+test('5-2. seollal 행사와 1~10 그림 id 통과', () => {
+  const cardIds = [...CARD_IDS, 'seollal-1', 'xmas-10'];
+
+  const seollalResult = validateCardPayload(
+    makePayload({ o: 'seollal', i: 'seollal-1' }),
+    cardIds
+  );
+  assert.equal(seollalResult.ok, true);
+
+  const xmasResult = validateCardPayload(
+    makePayload({ o: 'xmas', i: 'xmas-10' }),
+    cardIds
+  );
+  assert.equal(xmasResult.ok, true);
 });
 
 test('6. 문구 길이 및 코드포인트 기준 검사', () => {
@@ -235,10 +251,20 @@ test('18. buildHomeUrl 끝 슬래시 정규화', () => {
 });
 
 test('19. 상수 및 CARD_ID_RE 검증', () => {
-  assert.deepStrictEqual(OCCASIONS, ['newyear', 'hello', 'xmas', 'birthday']);
+  assert.deepStrictEqual(OCCASIONS, ['newyear', 'hello', 'xmas', 'birthday', 'seollal']);
   assert.deepStrictEqual(AUDIENCES, ['elder', 'child', 'friend', 'work', 'teacher']);
   assert.equal(CARD_ID_RE.test('birthday-5'), true);
   assert.equal(CARD_ID_RE.test('birthday-0'), false);
+});
+
+test('19-2. seollal 상수 및 CARD_ID_RE 확장 검증', () => {
+  assert.equal(OCCASIONS.includes('seollal'), true);
+  assert.equal(CARD_ID_RE.test('xmas-10'), true);
+  assert.equal(CARD_ID_RE.test('seollal-1'), true);
+  assert.equal(CARD_ID_RE.test('xmas-11'), false);
+  assert.equal(CARD_ID_RE.test('xmas-0'), false);
+  assert.equal(CARD_ID_RE.test('xmas-01'), false);
+  assert.equal(CARD_ID_RE.test('seollal-1\n'), false);
 });
 
 

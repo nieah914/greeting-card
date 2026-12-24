@@ -11,6 +11,7 @@ OCCASIONS = {
     "hello": "새해 인사",
     "xmas": "크리스마스",
     "birthday": "생일",
+    "seollal": "설날(음력 새해)",
 }
 AUDIENCES = {
     "elder": "부모님·어르신",
