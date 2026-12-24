@@ -1,0 +1,24 @@
+{
+  "cards": [
+    {"id": "newyear-1", "occasion": "newyear", "label": "붉은 해돋이 풍경"},
+    {"id": "newyear-2", "occasion": "newyear", "label": "눈 덮인 소나무"},
+    {"id": "newyear-3", "occasion": "newyear", "label": "복주머니와 한복"},
+    {"id": "newyear-4", "occasion": "newyear", "label": "한옥 지붕과 아침"},
+    {"id": "newyear-5", "occasion": "newyear", "label": "날아오르는 백학"},
+    {"id": "hello-1", "occasion": "hello", "label": "따뜻한 아침 햇살"},
+    {"id": "hello-2", "occasion": "hello", "label": "피어나는 매화꽃"},
+    {"id": "hello-3", "occasion": "hello", "label": "고요한 산수화"},
+    {"id": "hello-4", "occasion": "hello", "label": "정갈한 찻잔 풍경"},
+    {"id": "hello-5", "occasion": "hello", "label": "푸른 대나무 숲"},
+    {"id": "xmas-1", "occasion": "xmas", "label": "빛나는 성탄 트리"},
+    {"id": "xmas-2", "occasion": "xmas", "label": "눈 내리는 밤하늘"},
+    {"id": "xmas-3", "occasion": "xmas", "label": "붉은 장식과 촛불"},
+    {"id": "xmas-4", "occasion": "xmas", "label": "하얀 눈꽃과 종"},
+    {"id": "xmas-5", "occasion": "xmas", "label": "겨울 숲속 오두막"},
+    {"id": "birthday-1", "occasion": "birthday", "label": "화사한 꽃다발"},
+    {"id": "birthday-2", "occasion": "birthday", "label": "촛불 켜진 케이크"},
+    {"id": "birthday-3", "occasion": "birthday", "label": "정성스런 생일상"},
+    {"id": "birthday-4", "occasion": "birthday", "label": "고운 색동 선물"},
+    {"id": "birthday-5", "occasion": "birthday", "label": "만개한 모란꽃"}
+  ]
+}

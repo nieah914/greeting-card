@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>마음 카드</title>
+  <meta name="description" content="근하신년·새해·크리스마스·생일 카드를 골라 카카오톡으로 감사 인사를 보내세요.">
+  <meta property="og:title" content="마음 카드">
+  <meta property="og:description" content="근하신년·새해·크리스마스·생일 카드를 골라 카카오톡으로 감사 인사를 보내세요.">
+  <meta property="og:image" content="https://card.heein.online/assets/og.jpg">
+  <meta property="og:url" content="https://card.heein.online/">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <div id="make-area">
+    <section class="screen" id="screen-home">
+      <h1>어떤 카드를 보낼까요?</h1>
+      <button type="button" class="btn-big" data-action="pick-occasion" data-occasion="newyear">근하신년 카드</button>
+      <button type="button" class="btn-big" data-action="pick-occasion" data-occasion="hello">새해 인사 카드</button>
+      <button type="button" class="btn-big" data-action="pick-occasion" data-occasion="xmas">크리스마스 카드</button>
+      <button type="button" class="btn-big" data-action="pick-occasion" data-occasion="birthday">생일 카드</button>
+    </section>
+
+    <section class="screen" id="screen-audience" hidden>
+      <button type="button" class="btn-back" data-action="back">◀ 이전으로</button>
+      <h1>누구에게 보내시나요?</h1>
+      <button type="button" class="btn-big" data-action="pick-audience" data-audience="elder">부모님·어르신</button>
+      <button type="button" class="btn-big" data-action="pick-audience" data-audience="child">자녀·손주</button>
+      <button type="button" class="btn-big" data-action="pick-audience" data-audience="friend">친구</button>
+      <button type="button" class="btn-big" data-action="pick-audience" data-audience="work">직장·거래처</button>
+      <button type="button" class="btn-big" data-action="pick-audience" data-audience="teacher">은사님</button>
+    </section>
+
+    <section class="screen" id="screen-gallery" hidden>
+      <button type="button" class="btn-back" data-action="back">◀ 이전으로</button>
+      <h1>그림을 골라 주세요</h1>
+      <div class="card-frame" id="gallery-frame">
+        <img id="gallery-img" alt="" hidden>
+      </div>
+      <div class="gallery-nav">
+        <button type="button" class="btn-arrow" id="gallery-prev" data-action="gallery-prev" aria-label="이전 그림">◀</button>
+        <button type="button" class="btn-arrow" id="gallery-next" data-action="gallery-next" aria-label="다음 그림">▶</button>
+      </div>
+      <p id="gallery-count" class="hint"></p>
+      <button type="button" class="btn-big btn-primary" id="gallery-choose" data-action="choose-card">이 그림으로 할게요</button>
+    </section>
+
+    <section class="screen" id="screen-phrase" hidden>
+      <button type="button" class="btn-back" data-action="back">◀ 이전으로</button>
+      <h1>문구를 골라 주세요</h1>
+      <div id="phrase-list" class="phrase-list"></div>
+      <button type="button" class="btn-big" id="phrase-more" data-action="more-phrases">다른 문구 더 보기</button>
+      <p id="phrase-status" class="hint" aria-live="polite"></p>
+      <label for="message-input" class="label-big">직접 고치기</label>
+      <textarea id="message-input" maxlength="200" rows="5"></textarea>
+      <p id="message-count" class="hint">0 / 200자</p>
+      <button type="button" class="btn-big btn-primary" id="phrase-next" data-action="to-name">다음</button>
+    </section>
+
+    <section class="screen" id="screen-name" hidden>
+      <button type="button" class="btn-back" data-action="back">◀ 이전으로</button>
+      <h1>보내는 사람 이름 (선택)</h1>
+      <label for="sender-input" class="label-big">이름을 적어 주세요 (안 적어도 됩니다)</label>
+      <input id="sender-input" type="text" maxlength="20" autocomplete="name">
+      <button type="button" class="btn-big btn-primary" data-action="to-preview">다음</button>
+    </section>
+
+    <section class="screen" id="screen-preview" hidden>
+      <button type="button" class="btn-back" data-action="back">◀ 이전으로</button>
+      <h1>이렇게 보낼까요?</h1>
+      <div class="card-frame" id="preview-frame">
+        <img id="preview-img" alt="" hidden>
+      </div>
+      <p id="preview-message" class="message-text"></p>
+      <p id="preview-sender" class="sender-text"></p>
+      <button type="button" class="btn-big btn-kakao" id="btn-kakao" data-action="kakao-share" hidden>카카오톡으로 보내기</button>
+      <button type="button" class="btn-big" id="btn-copy" data-action="copy-link">링크 복사</button>
+      <button type="button" class="btn-big" id="btn-native-share" data-action="native-share" hidden>다른 앱으로 보내기</button>
+      <p id="preview-status" class="hint" aria-live="polite"></p>
+      <p id="share-error" class="share-error" role="alert" hidden></p>
+    </section>
+
+    <div class="ad-slot" id="ad-make" aria-label="광고"><span class="ad-label">광고</span></div>
+  </div>
+
+  <section class="screen" id="screen-received" hidden>
+    <h1>감사 카드가 도착했어요</h1>
+    <div class="card-frame" id="received-frame">
+      <img id="received-img" alt="" hidden>
+    </div>
+    <p id="received-message" class="message-text"></p>
+    <p class="hint" id="received-notice">보낸 분이 직접 고른 인사말입니다</p>
+    <p id="received-sender" class="sender-text"></p>
+    <button type="button" class="btn-big btn-primary" data-action="go-home">나도 감사 인사 보내기</button>
+    <div class="ad-slot" id="ad-received" aria-label="광고"><span class="ad-label">광고</span></div>
+  </section>
+
+  <p id="toast" class="toast" role="status" hidden></p>
+
+  <script src="js/card-url.js"></script>
+  <script src="js/config.js"></script>
+  <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.2/kakao.min.js" integrity="sha384-zt/G7/KfaRQ9dT/QIkS0ujMtzouJqzuSJcXVQu50x0rl/+mD1dc70AeOejVbMD9E" crossorigin="anonymous"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+lambda/build/
+lambda/function.zip
+node_modules/
+.DS_Store

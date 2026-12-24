@@ -1,0 +1,298 @@
+/* 기본 문서 및 가운데 정렬 컨테이너 */
+body {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 20px 18px 48px;
+  box-sizing: border-box;
+  background: #fffdf7;
+  color: #111;
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  font-size: 22px;
+  line-height: 1.6;
+}
+
+/* 폼 요소 글꼴 상속 */
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+/* 숨김 속성 강제 적용 */
+[hidden] {
+  display: none !important;
+}
+
+/* 키보드 포커스 강조 */
+:focus-visible {
+  outline: 4px solid #ffb400;
+  outline-offset: 3px;
+}
+
+/* 화면 단위 영역 */
+.screen {
+  display: block;
+  padding-top: 8px;
+}
+
+/* 제목 */
+h1 {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.35;
+  margin: 16px 0 24px;
+  white-space: normal;
+  word-break: keep-all;
+}
+
+/* 큰 버튼 공통 */
+.btn-big {
+  display: block;
+  width: 100%;
+  min-height: 64px;
+  padding: 14px 18px;
+  margin: 14px 0;
+  box-sizing: border-box;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  border-radius: 14px;
+  border: 2px solid #1a3c6e;
+  background: #fff;
+  color: #1a3c6e;
+  cursor: pointer;
+}
+
+/* 주요 강조 버튼 */
+.btn-primary {
+  background: #1a3c6e;
+  color: #fff;
+}
+
+/* 카카오톡 공유 버튼 */
+.btn-kakao {
+  background: #fee500;
+  color: #191919;
+  border: 2px solid #fee500;
+}
+
+/* 뒤로가기 버튼 */
+.btn-back {
+  display: block;
+  width: auto;
+  min-height: 56px;
+  padding: 8px 4px;
+  margin-bottom: 16px;
+  background: transparent;
+  border: none;
+  color: #1a3c6e;
+  font-size: 22px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* 좌우 넘김 화살표 버튼 */
+.btn-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  padding: 0;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  background: #fff;
+  color: #1a3c6e;
+  border: 2px solid #1a3c6e;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* 문구 선택 목록 */
+.phrase-list {
+  margin: 8px 0 12px;
+}
+
+/* 문구 버튼 */
+.btn-phrase {
+  display: block;
+  width: 100%;
+  min-height: 64px;
+  margin: 10px 0;
+  padding: 14px 16px;
+  box-sizing: border-box;
+  font-size: 22px;
+  line-height: 1.5;
+  text-align: left;
+  white-space: normal;
+  word-break: keep-all;
+  border: 2px solid #bbb;
+  border-radius: 12px;
+  background: #fff;
+  color: #111;
+  cursor: pointer;
+}
+
+/* 선택된 문구 버튼 */
+.btn-phrase.is-selected {
+  border: 4px solid #1a3c6e;
+  background: #eef3fb;
+}
+
+/* 입력 항목 라벨 */
+.label-big {
+  display: block;
+  font-size: 24px;
+  font-weight: 700;
+  margin: 20px 0 8px;
+}
+
+/* 텍스트 입력창 */
+input[type="text"],
+textarea {
+  width: 100%;
+  padding: 14px;
+  box-sizing: border-box;
+  font-size: 22px;
+  line-height: 1.5;
+  border: 2px solid #888;
+  border-radius: 10px;
+  background: #fff;
+  color: #111;
+}
+
+/* 안내 문구 */
+.hint {
+  font-size: 18px;
+  color: #555;
+  margin: 8px 0;
+}
+
+/* 공유 불가 안내 (큰 글씨) */
+.share-error {
+  font-size: 28px;
+  font-weight: 700;
+  color: #b00020;
+  line-height: 1.5;
+  margin: 16px 0;
+}
+
+/* 카드 액자 영역 */
+.card-frame {
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1 / 1;
+  background: linear-gradient(135deg, #e8eef8, #f7f2e8);
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid #ddd;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 6px;
+  box-sizing: border-box;
+}
+
+/* 그림 고르기 화면 최대 폭 제한 및 가운데 정렬 */
+#gallery-frame {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* 그림 아래 좌우 화살표 가운데 정렬 한 줄 */
+.gallery-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  margin: 12px 0;
+}
+
+/* 행사별 카드 배경 */
+.occ-newyear {
+  background: linear-gradient(160deg, #b71c1c, #f9a825);
+}
+
+.occ-hello {
+  background: linear-gradient(160deg, #1565c0, #80deea);
+}
+
+.occ-xmas {
+  background: linear-gradient(160deg, #1b5e20, #c62828);
+}
+
+.occ-birthday {
+  background: linear-gradient(160deg, #ad1457, #ffd54f);
+}
+
+/* 카드 이미지 */
+.card-frame img {
+  width: 100%;
+  max-height: 60vh;
+  object-fit: contain;
+  display: block;
+}
+
+/* 카드 본문 글 */
+.message-text {
+  font-size: 24px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: keep-all;
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 18px;
+  border-radius: 12px;
+  margin: 18px 0 8px;
+}
+
+/* 보내는 사람 표시 */
+.sender-text {
+  font-size: 22px;
+  text-align: right;
+  margin: 0 0 18px;
+}
+
+/* 하단 알림 토스트 */
+.toast {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 32px;
+  background: #222;
+  color: #fff;
+  font-size: 22px;
+  padding: 14px 22px;
+  border-radius: 12px;
+  z-index: 10;
+  max-width: 90%;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/* 하단 고정 광고 슬롯 */
+.ad-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  max-height: 100px;
+  height: 80px;
+  margin-top: 56px;
+  background: #f3f3f3;
+  border: 1px dashed #aaa;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+/* 광고 안내 라벨 */
+.ad-label {
+  font-size: 12px;
+  color: #777;
+}
